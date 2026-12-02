@@ -1,0 +1,470 @@
+:root {
+    --bg: #f5f7fb;
+    --surface: #fff;
+    --text: #101828;
+    --muted: #5d6b82;
+    --line: #e4e9f2;
+    --accent: #4f46e5;
+    --accent-2: #0ea5e9;
+    --soft: #eef2ff;
+    --shadow:
+        0 1px 2px rgb(16 24 40 / 0.06), 0 8px 24px -12px rgb(16 24 40 / 0.14);
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+}
+
+body {
+    font-family: Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+.logo,
+.brand,
+.temp {
+    font-family: Sora, Inter, system-ui, sans-serif;
+    line-height: 1.2;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 2px;
+}
+
+.wrap {
+    width: min(1180px, 100% - 32px);
+    margin-inline: auto;
+}
+
+/* Navbar */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 66px;
+    padding: 12px max(16px, calc((100% - 1180px) / 2));
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+
+nav div {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+nav .logo {
+    color: var(--text);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+/* Hero */
+header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: #fff;
+    padding: 84px 16px 76px;
+    background:
+        radial-gradient(900px 420px at 85% -10%,
+            rgb(14 165 233 / 0.55),
+            transparent 70%),
+        radial-gradient(700px 400px at 5% 110%,
+            rgb(168 85 247 / 0.5),
+            transparent 70%),
+        linear-gradient(140deg, #111a44, #272176 60%, #17275c);
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.22;
+    background-image: radial-gradient(#fff 1px, transparent 1.5px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(transparent, #000 50%, transparent);
+}
+
+header>* {
+    position: relative;
+}
+
+h1 {
+    font-size: clamp(1.65rem, 7vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+header p {
+    max-width: 580px;
+    margin: 18px auto 32px;
+    color: #cdd5f5;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 640px;
+    margin: auto;
+    padding: 8px 8px 8px 20px;
+    background: #fff;
+    color: #101828;
+    border-radius: 999px;
+    box-shadow: 0 20px 50px -15px rgb(0 0 0 / 0.5);
+}
+
+.search:focus-within {
+    box-shadow:
+        0 0 0 4px rgb(125 211 252 / 0.6),
+        0 20px 50px -15px rgb(0 0 0 / 0.5);
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 10px 0;
+}
+
+.search button {
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(120deg, #4f46e5, #0284c7);
+}
+
+/* Results */
+main {
+    flex: 1;
+    width: min(1180px, 100% - 32px);
+    margin-inline: auto;
+    padding: 40px 0 64px;
+    min-height: 320px;
+}
+
+#message {
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+#displayArea {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    align-items: start;
+    gap: 24px;
+}
+
+.results {
+    width: 100%;
+    padding-top: 28px;
+}
+
+#resultsTitle {
+    font-size: 1.5rem;
+}
+
+#status {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Country cards */
+.innerStyle {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition:
+        transform 0.2s,
+        border-color 0.2s;
+    animation: rise 0.4s both;
+}
+
+.innerStyle:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.innerStyle img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--soft);
+    padding: 14px;
+}
+
+.card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 18px;
+}
+
+.card-body h2,
+.official,
+.details-btn,
+.weather-box {
+    grid-column: 1 / -1;
+}
+
+.card-body h2 {
+    font-size: 1.15rem;
+}
+
+.official {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: -8px;
+}
+
+.info span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 600;
+}
+
+.info b {
+    font-weight: 500;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+}
+
+.details-btn {
+    margin-top: 6px;
+    border: 0;
+    background: var(--soft);
+    color: var(--accent);
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 11px;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.details-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Weather */
+.weather-box {
+    display: none;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+}
+
+.weather-box h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.weather-main {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    background: linear-gradient(130deg, #0369a1, #4f46e5);
+}
+
+.weather-icon {
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+.temp {
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.weather-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.weather-item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.weather-item b {
+    display: block;
+    color: var(--text);
+    font-size: 0.92rem;
+}
+
+/* Footer */
+.footer {
+    background: #0b1128;
+    color: #aab6d3;
+    padding-top: 48px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%,
+            #a5f3fc,
+            var(--accent-2) 40%,
+            var(--accent));
+    box-shadow: inset -4px -4px 8px rgb(0 0 0 / 0.25);
+}
+
+.footer .brand,
+.footer h4 {
+    color: #fff;
+}
+
+.footer h4 {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.footer p {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    max-width: 320px;
+}
+
+.footer-grid a:not(.brand) {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 3px 0;
+}
+
+.footer-grid a:not(.brand):hover {
+    color: #7dd3fc;
+}
+
+.footer .copy {
+    max-width: none;
+    text-align: center;
+    border-top: 1px solid #212b4a;
+    padding: 18px;
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (max-width: 680px) {
+    nav div {
+        gap: 18px;
+    }
+
+    header {
+        padding-block: 56px;
+    }
+
+    .search {
+        padding-left: 16px;
+        gap: 6px;
+    }
+
+    .search button {
+        padding: 11px 16px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    html {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
